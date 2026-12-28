@@ -4,6 +4,7 @@ import com.chiayi.springbootmall.dao.OrderDao;
 import com.chiayi.springbootmall.dao.ProductDao;
 import com.chiayi.springbootmall.dto.BuyItem;
 import com.chiayi.springbootmall.dto.CreateOrderRequest;
+import com.chiayi.springbootmall.model.Order;
 import com.chiayi.springbootmall.model.OrderItem;
 import com.chiayi.springbootmall.model.Product;
 import com.chiayi.springbootmall.service.OrderService;
@@ -22,6 +23,18 @@ public class OrderServiceImpl implements OrderService {
     private OrderDao orderDao;
     @Autowired
     private ProductDao productDao;
+
+    @Override
+    public Order getOrderById(Integer orderId) {
+        Order order = orderDao.getOrderById(orderId);
+
+        List<OrderItem> orderItemList = orderDao.getOrderItemByOrderId(orderId);
+
+        order.setOrderItemList(orderItemList);
+
+        return order;
+
+    }
 
     @Transactional
     @Override
